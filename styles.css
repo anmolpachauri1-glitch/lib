@@ -1,0 +1,90 @@
+:root{
+  --bg:#030305;
+  --card:#0b0b0f;
+  --neon:#00f0c8;
+  --neon-2:#7bf5ff;
+  --muted:#9aa0a6;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+*{box-sizing:border-box;font-family:Poppins, Inter, Segoe UI, system-ui, Arial, sans-serif}
+html,body,#root{height:100%}
+body{
+  margin:0;background:linear-gradient(180deg,#000,#05050a);color:#e6f7f2;min-height:100vh;
+  background-color:var(--bg);
+}
+.centered{display:flex;align-items:center;justify-content:center;height:100vh;padding:1rem}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(0,255,200,0.06);padding:1.25rem;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+
+/* Hero headline above login */
+.hero{display:flex;flex-direction:column;align-items:center;margin-bottom:1rem}
+.hero-welcome{font-size:1.05rem;color:var(--neon-2);margin:0 0 6px;font-weight:600;letter-spacing:1px;opacity:0.95}
+.hero-title{font-family:'Bebas Neue', cursive, sans-serif;font-weight:700;font-size:clamp(48px,10vw,110px);letter-spacing:6px;margin:0;color:transparent;background-image:linear-gradient(90deg,#7bf5ff,#00f0c8,#7bf5ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;text-transform:uppercase;text-align:center;filter:drop-shadow(0 12px 40px rgba(0,240,200,0.12));animation:gradientShift 3.5s linear infinite, float 6s ease-in-out infinite}
+
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.login-card{width:340px;text-align:left}
+.login-card{position:relative;overflow:hidden;transition:transform 220ms ease,box-shadow 220ms ease}
+.login-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.65),0 6px 30px rgba(0,240,200,0.06)}
+.login-card::after{content:'';position:absolute;left:-40%;top:0;width:180%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.02),transparent);transform:skewX(-18deg);pointer-events:none;opacity:0.5;animation:shimmer 3.4s linear infinite}
+@keyframes shimmer{0%{left:-80%}100%{left:120%}}
+.logo{font-size:1.6rem;margin:0 0 0.25rem}
+.logo .neon{color:var(--neon);text-shadow:0 0 8px rgba(0,240,200,0.8),0 0 20px rgba(0,160,120,0.2)}
+.welcome-title{font-size:1.4rem;margin:0.5rem 0;text-align:center}
+.welcome-text{color:var(--neon-2);text-align:center;margin-top:0.25rem;opacity:0.95}
+
+/* Logo book icon (glowing) */
+.logo{display:flex;align-items:center;gap:0.65rem}
+.logo-book{width:40px;height:40px;flex:0 0 40px;color:var(--neon);filter:drop-shadow(0 10px 28px rgba(0,240,200,0.16));transition:transform .28s ease,filter .28s ease}
+.logo-text{font-size:1.1rem;display:inline-block}
+.logo:hover .logo-book{transform:translateY(-3px) scale(1.03);filter:drop-shadow(0 18px 46px rgba(0,240,200,0.24))}
+
+/* gentle glow pulse */
+.logo-book{animation:logoGlow 3.2s ease-in-out infinite}
+@keyframes logoGlow{0%{filter:drop-shadow(0 8px 20px rgba(0,240,200,0.12))}50%{filter:drop-shadow(0 22px 50px rgba(0,240,200,0.28))}100%{filter:drop-shadow(0 8px 20px rgba(0,240,200,0.12))}}
+.lead{color:var(--muted);margin-top:0;margin-bottom:1rem}
+label{display:block;font-size:0.85rem;color:var(--muted);margin-top:0.5rem}
+input{width:100%;padding:0.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;outline:none;margin-top:6px}
+input:focus{box-shadow:0 0 12px rgba(0,240,200,0.06);border-color:rgba(0,240,200,0.15)}
+.actions{margin-top:1rem;display:flex;justify-content:space-between;align-items:center}
+.btn{padding:0.6rem 1rem;border-radius:8px;border:none;cursor:pointer}
+.neon-btn{background:linear-gradient(90deg,var(--neon),var(--neon-2));color:#001;box-shadow:0 6px 24px rgba(0,240,200,0.12),0 0 18px rgba(0,240,200,0.08);font-weight:600}
+.error{color:#ff7a7a;font-size:0.9rem;margin-top:0.75rem}
+.hidden{display:none}
+
+/* Dashboard layout */
+.app{min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;padding:1.25rem;background:linear-gradient(180deg,#05060a, #07060a);border-right:1px solid rgba(0,255,200,0.03)}
+.sidebar .neon{text-shadow:0 0 12px rgba(0,240,200,0.9);color:var(--neon);}
+.sidebar .muted{color:var(--muted);font-size:0.85rem;margin-top:6px}
+.nav{display:flex;flex-direction:column;margin-top:1rem}
+.nav a{color:rgba(255,255,255,0.75);text-decoration:none;padding:0.5rem 0;border-left:3px solid transparent;padding-left:0.75rem}
+.nav a:hover{color:var(--neon);box-shadow:inset 0 -1px 0 rgba(255,255,255,0.02)}
+.nav a.active{color:var(--neon);border-left-color:var(--neon)}
+.main{margin-left:240px;padding:2rem}
+.main-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.muted{color:var(--muted)}
+.view{margin-top:1rem}
+.view .card{padding:1rem}
+.stats{display:flex;gap:1rem}
+.stat{background:linear-gradient(90deg,rgba(0,0,0,0.2),transparent);padding:0.6rem;border-radius:8px;border:1px solid rgba(0,255,200,0.03)}
+
+/* Welcome modal styles */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);z-index:1200}
+.modal-content{max-width:520px;width:90%;text-align:center;padding:1.5rem;border-radius:14px;position:relative}
+.modal-close{position:absolute;right:10px;top:8px;background:transparent;border:none;color:rgba(255,255,255,0.7);font-size:1.6rem;cursor:pointer}
+.modal-body{display:flex;flex-direction:column;align-items:center;gap:0.5rem}
+.book-icon{color:var(--neon);width:72px;height:72px;filter:drop-shadow(0 6px 18px rgba(0,240,200,0.12));}
+.welcome-title .logo{font-size:1.35rem}
+.welcome-title .neon{font-size:1.35rem}
+
+/* subtle entrance */
+.modal-content{transform:translateY(-10px);animation:pop 420ms cubic-bezier(.2,.9,.28,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(-18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* responsive */
+@media(max-width:800px){
+  .sidebar{position:relative;width:100%;display:flex;flex-direction:row;gap:1rem}
+  .main{margin-left:0;padding:1rem}
+}

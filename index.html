@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library Management - Mini Project</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- Welcome modal shown on first visit (session) -->
+      <div id="welcome-modal" class="modal">
+        <div class="modal-content card">
+          <button class="modal-close" aria-label="Close">&times;</button>
+          <div class="modal-body">
+            <!-- book icon (inline SVG) -->
+            <svg class="book-icon" xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7v11a2 2 0 0 0 2 2h14" />
+              <path d="M22 7v11a2 2 0 0 1-2 2H6" />
+              <path d="M2 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2" />
+              <path d="M8 3v4" />
+            </svg>
+            <h2 class="welcome-title">Welcome to the <span class="logo">Library<span class="neon">MS</span></span></h2>
+            <p class="welcome-text">A friendly place to manage books and students</p>
+          </div>
+        </div>
+      </div>
+      <section id="login-section" class="centered">
+        <div class="hero">
+          <p class="hero-welcome">Welcome to</p>
+          <h1 class="hero-title">LIBRARY</h1>
+        </div>
+        <div class="card login-card">
+          <h1 class="logo">
+            <!-- glowing book logo -->
+            <svg class="logo-book" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H19" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M21 4v13a2 2 0 0 1-2 2H6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M3 6.5v11A2 2 0 0 0 5 19.5H19" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M8 3v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="logo-text">Library<span class="neon">MS</span></span>
+          </h1>
+          <p class="lead">Sign in with your University Roll No</p>
+          <form id="login-form">
+            <label for="admission">University Roll No</label>
+            <input id="admission" name="admission" type="text" placeholder="e.g. 2021001234567" required />
+
+            <label for="email">College Email</label>
+            <input id="email" name="email" type="email" placeholder="name@college.edu" required />
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter password" required minlength="6" />
+
+            <div class="actions">
+              <button type="submit" class="btn neon-btn">Login</button>
+            </div>
+            <p id="login-error" class="error"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="dashboard-section" class="hidden">
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <h2 class="neon">Dashboard</h2>
+            <p id="user-admission" class="muted"></p>
+          </div>
+          <nav class="nav">
+            <a href="#" data-view="home" class="active">Home</a>
+            <a href="#" data-view="add-book">Add Book</a>
+            <a href="#" data-view="issue-book">Issue Book</a>
+            <a href="#" data-view="return-book">Return Book</a>
+            <a href="#" data-view="users">Users</a>
+            <a href="#" data-view="reports">Reports</a>
+            <a href="#" data-view="profile">Profile</a>
+            <a href="#" id="logout-link">Logout</a>
+          </nav>
+        </aside>
+
+        <section class="main">
+          <header class="main-header">
+            <h1 id="view-title">Home</h1>
+            <p id="welcome-msg" class="muted">Welcome to the Library Management Dashboard</p>
+          </header>
+
+          <div id="views">
+            <div id="home" class="view active">
+              <div class="card">
+                <h3>Quick Stats</h3>
+                <div class="stats">
+                  <div class="stat">Books: <span id="stat-books">--</span></div>
+                  <div class="stat">Issued: <span id="stat-issued">--</span></div>
+                  <div class="stat">Users: <span id="stat-users">--</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="add-book" class="view">
+              <div class="card">
+                <h3>Add Book</h3>
+                <p>Form placeholder — implement server-side storage later.</p>
+              </div>
+            </div>
+
+            <div id="issue-book" class="view">
+              <div class="card">
+                <h3>Issue Book</h3>
+                <p>Placeholder for issuing books to students.</p>
+              </div>
+            </div>
+
+            <div id="return-book" class="view">
+              <div class="card">
+                <h3>Return Book</h3>
+                <p>Placeholder for returning books.</p>
+              </div>
+            </div>
+
+            <div id="users" class="view">
+              <div class="card">
+                <h3>Users</h3>
+                <p>Placeholder for student/user management.</p>
+              </div>
+            </div>
+
+            <div id="reports" class="view">
+              <div class="card">
+                <h3>Reports</h3>
+                <p>Placeholder for reports.</p>
+              </div>
+            </div>
+
+            <div id="profile" class="view">
+              <div class="card">
+                <h3>Profile</h3>
+                <p id="profile-info">Profile details will appear here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
